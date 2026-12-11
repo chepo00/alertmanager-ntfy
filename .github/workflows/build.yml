@@ -34,6 +34,11 @@ jobs:
   container:
     needs: check
     runs-on: ubuntu-latest
+    # Pushing to ghcr.io needs package write access, which GITHUB_TOKEN
+    # does not have by default in new repositories.
+    permissions:
+      contents: read
+      packages: write
     env:
       PLATFORMS: linux/amd64,linux/arm64
       IMAGE_NAME: ghcr.io/${{ github.repository }}
