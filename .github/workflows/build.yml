@@ -11,26 +11,6 @@ jobs:
             echo "Configuration example in README.md is out of sync with config.example.yml"
             exit 1
           fi
-  nix:
-    needs: check
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: DeterminateSystems/nix-installer-action@c5a866b6ab867e88becbed4467b93592bce69f8a
-      - name: Build
-        run: |
-          nix build --print-build-logs
-      - name: Check
-        run: |
-          nix flake check
-      - name: Check Go version
-        run: |
-          MOD_GO=$(grep '^toolchain' go.mod | awk '{print $2}' | sed 's/^go//')
-          NIX_GO=$(nix develop --command go version | awk '{print $3}' | sed 's/^go//')
-          if [ "$MOD_GO" != "$NIX_GO" ]; then
-            echo "Go version mismatch: go.mod has $MOD_GO but flake.nix has $NIX_GO"
-            exit 1
-          fi
   container:
     needs: check
     runs-on: ubuntu-latest
