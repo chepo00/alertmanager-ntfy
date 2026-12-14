@@ -9,6 +9,16 @@
   ],
   "packageRules": [
     {
+      "description": "Update indirect Go modules too: security fixes often land in them (golang.org/x/*), and the preset leaves them alone.",
+      "matchManagers": [
+        "gomod"
+      ],
+      "matchDepTypes": [
+        "indirect"
+      ],
+      "enabled": true
+    },
+    {
       "description": "Group the non-major Go module updates so a release collects them in one review.",
       "matchManagers": [
         "gomod"
