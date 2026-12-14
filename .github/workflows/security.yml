@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - master
+  pull_request:
   schedule:
     - cron: "0 0 * * 1"
 jobs:
@@ -31,3 +32,11 @@ jobs:
         with:
           sarif_file: govulncheck.sarif
           category: govulncheck
+      # The SARIF run always succeeds; this one fails the job when the code
+      # calls a known-vulnerable function, so a red check blocks the release.
+      - name: Fail on reachable vulnerabilities
+        uses: golang/govulncheck-action@357ea4a5418cb457db33ccd168e28f68e075eba0
+        with:
+          check-latest: false
+          go-version-input: ${{ steps.go-version.outputs.go-version }}
+          repo-checkout: false
