@@ -7,7 +7,7 @@ toolchain go1.27.5
 require (
 	github.com/PaesslerAG/gval v1.2.4
 	github.com/fatih/structs v1.1.0
-	github.com/gin-contrib/zap v1.1.11
+	github.com/gin-contrib/zap v1.1.12
 	github.com/gin-gonic/gin v1.12.0
 	github.com/knadh/koanf v1.5.0
 	github.com/mitchellh/copystructure v1.2.0
@@ -21,7 +21,7 @@ require (
 	github.com/bytedance/sonic/loader v0.5.3 // indirect
 	github.com/cloudwego/base64x v0.1.7 // indirect
 	github.com/fsnotify/fsnotify v1.10.1 // indirect
-	github.com/gabriel-vasile/mimetype v1.4.16 // indirect
+	github.com/gabriel-vasile/mimetype v1.4.17 // indirect
 	github.com/gin-contrib/sse v1.2.1 // indirect
 	github.com/go-playground/locales v0.14.2 // indirect
 	github.com/go-playground/universal-translator v0.18.2 // indirect
@@ -45,7 +45,7 @@ require (
 	go.mongodb.org/mongo-driver/v2 v2.11.0 // indirect
 	go.uber.org/multierr v1.11.0 // indirect
 	golang.org/x/arch v0.34.0 // indirect
-	golang.org/x/crypto v0.61.0 // indirect
+	golang.org/x/crypto v0.62.0 // indirect
 	golang.org/x/net v0.65.0 // indirect
 	golang.org/x/sys v0.51.0 // indirect
 	golang.org/x/text v0.45.0 // indirect
